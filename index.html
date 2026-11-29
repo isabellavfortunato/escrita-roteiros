@@ -4579,6 +4579,13 @@
       });
       if (r.legenda) { partes.push(paragrafo("Legenda", { negrito: true })); partes.push(paragrafo(r.legenda.trim())); }
     } else {
+      // o texto livre dos stories entra antes ou depois das telas, no mesmo lugar em que está no caderno
+      var livre = [];
+      if (semMarcas(r.textoLivre || "").trim()) {
+        livre.push(paragrafo("Texto livre", { negrito: true }));
+        r.textoLivre.trim().split(/\n+/).forEach(function (l) { if (semMarcas(l).trim()) livre.push(paragrafoFormatado(l.trim())); });
+      }
+      if (r.textoLivreEmCima) partes = partes.concat(livre);
       r.telas.forEach(function (t, i) {
         if (!(t.texto || "").trim() && !(t.design || "").trim()) return;
         partes.push(paragrafo(nomeTela(r.tipo, i, r.telas.length) + (t.formato ? " · " + t.formato : ""), { negrito: true }));
@@ -4590,6 +4597,7 @@
         if (semMarcas(t.texto).trim()) t.texto.trim().split(/\n+/).forEach(function (l) { if (semMarcas(l).trim()) partes.push(paragrafoFormatado(l.trim())); });
         if ((t.design || "").trim()) partes.push(paragrafo("Design: " + t.design.trim()));
       });
+      if (!r.textoLivreEmCima) partes = partes.concat(livre);
       if (r.legenda) { partes.push(paragrafo("Legenda", { negrito: true })); partes.push(paragrafo(r.legenda.trim())); }
     }
     return partes.join("");
