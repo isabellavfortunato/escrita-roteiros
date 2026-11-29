@@ -386,6 +386,30 @@
   .tela .area-design { font-family: var(--ui); font-size: 14px; background: var(--fundo); min-height: 64px; color: var(--navy-suave); border-color: var(--linha); }
   .story-formato { display: flex; flex-direction: column; gap: 6px; }
   .add-tela-fim { display: flex; justify-content: center; }
+  /* Datas comemorativas */
+  .datas { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+  .datas-topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .datas-topo h3 { margin: 0; font-family: var(--titulo, inherit); font-size: 26px; }
+  .datas-topo .busca { margin-left: auto; width: 240px; }
+  .datas-proximas { padding: 14px 16px; background: var(--navy); color: #ffffff; border-radius: 12px; }
+  .datas-proximas h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mostarda); }
+  .datas-proximas ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+  .datas-meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+  .datas-mes { padding: 12px 14px; background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; }
+  .datas-mes h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-suave); }
+  .datas-mes ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .datas-campanha { margin: 0 0 8px; font-size: 13px; color: var(--navy-suave); font-style: italic; }
+  .data-item { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: start; font-size: 14px; }
+  .data-item.passou { opacity: .5; }
+  .data-item.hoje .data-dia { color: var(--laranja); }
+  .data-dia { grid-row: span 2; font-weight: 700; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .data-dia small { display: block; font-size: 10.5px; font-weight: 600; color: var(--navy-fraco); text-transform: uppercase; letter-spacing: .04em; margin-top: 3px; }
+  .data-tipo { justify-self: start; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--cor); }
+  .cal-comemora {
+    display: block; font-size: 10.5px; line-height: 1.25; color: var(--navy-fraco); font-style: italic;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;
+  }
+  @media (max-width: 700px) { .datas-topo .busca { width: 100%; margin-left: 0; } }
   .topo-direita { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
   .vistas-mini { display: flex; gap: 6px; }
   .vista-cartao .nav-ideias-nome { min-width: 0; }
@@ -2287,6 +2311,137 @@
       (roupa ? '<span class="etiqueta cal-etiqueta" style="--cor: ' + roupa.cor + "; color: " + roupa.texto + '" title="Cor da roupa: ' + roupa.nome + '">' + roupa.nome + "</span>" : "") +
       "</span>";
   }
+  /* ---------- Datas comemorativas ----------
+     Lista escolhida a dedo, com as datas mais usadas em conteúdo no Brasil e no mundo. Não é a lista de todas as datas
+     que existem. As datas que mudam a cada ano (Carnaval, Páscoa, Dia das Mães e outras) são calculadas para o ano mostrado.
+     Tipos: feriado (feriado nacional), ponto (ponto facultativo), mundo (data internacional), brasil (data brasileira),
+     comercio (data forte para vendas), negocio (empreendedorismo e pequenas empresas), campanha (campanha do mês inteiro). */
+  var DATAS_FIXAS = [
+    ["01-01", "Confraternização Universal", "feriado"], ["01-04", "Dia Mundial do Braille", "mundo"],
+    ["01-24", "Dia Internacional da Educação", "mundo"], ["01-27", "Dia Internacional em Memória das Vítimas do Holocausto", "mundo"],
+    ["02-04", "Dia Mundial do Câncer", "mundo"], ["02-11", "Dia Internacional das Mulheres e Meninas na Ciência", "mundo"],
+    ["02-14", "Dia de São Valentim, o dia dos namorados fora do Brasil", "mundo"], ["02-20", "Dia Mundial da Justiça Social", "mundo"],
+    ["02-21", "Dia Internacional da Língua Materna", "mundo"],
+    ["03-08", "Dia Internacional da Mulher", "mundo"], ["03-15", "Dia Mundial do Consumidor", "comercio"],
+    ["03-20", "Dia Internacional da Felicidade", "mundo"], ["03-21", "Dia Internacional contra a Discriminação Racial", "mundo"],
+    ["03-21", "Dia Internacional da Síndrome de Down", "mundo"], ["03-22", "Dia Mundial da Água", "mundo"],
+    ["03-27", "Dia Mundial do Teatro", "mundo"],
+    ["04-01", "Dia da Mentira", "brasil"], ["04-02", "Dia Mundial de Conscientização do Autismo", "mundo"],
+    ["04-07", "Dia Mundial da Saúde", "mundo"], ["04-18", "Dia Nacional do Livro Infantil", "brasil"],
+    ["04-19", "Dia dos Povos Indígenas", "brasil"], ["04-21", "Tiradentes", "feriado"],
+    ["04-22", "Dia da Terra", "mundo"], ["04-22", "Descobrimento do Brasil", "brasil"], ["04-23", "Dia Mundial do Livro", "mundo"],
+    ["04-28", "Dia Mundial da Segurança e Saúde no Trabalho", "mundo"],
+    ["05-01", "Dia do Trabalho", "feriado"], ["05-03", "Dia Mundial da Liberdade de Imprensa", "mundo"],
+    ["05-13", "Abolição da Escravatura", "brasil"], ["05-15", "Dia Internacional da Família", "mundo"],
+    ["05-17", "Dia Internacional contra a Homofobia", "mundo"], ["05-31", "Dia Mundial sem Tabaco", "mundo"],
+    ["06-05", "Dia Mundial do Meio Ambiente", "mundo"], ["06-12", "Dia dos Namorados", "comercio"],
+    ["06-12", "Dia Mundial contra o Trabalho Infantil", "mundo"], ["06-13", "Dia de Santo Antônio", "brasil"],
+    ["06-24", "Dia de São João", "brasil"], ["06-27", "Dia das Micro, Pequenas e Médias Empresas", "negocio"],
+    ["06-29", "Dia de São Pedro", "brasil"],
+    ["07-13", "Dia Mundial do Rock", "mundo"], ["07-20", "Dia do Amigo", "brasil"], ["07-26", "Dia dos Avós", "brasil"],
+    ["07-30", "Dia Internacional da Amizade", "mundo"],
+    ["08-11", "Dia do Estudante", "brasil"], ["08-12", "Dia Internacional da Juventude", "mundo"],
+    ["08-19", "Dia Mundial da Fotografia", "mundo"], ["08-22", "Dia do Folclore", "brasil"],
+    ["09-05", "Dia da Amazônia", "brasil"], ["09-07", "Independência do Brasil", "feriado"], ["09-15", "Dia do Cliente", "comercio"],
+    ["09-21", "Dia da Árvore", "brasil"], ["09-21", "Dia Internacional da Paz", "mundo"], ["09-27", "Dia Mundial do Turismo", "mundo"],
+    ["10-01", "Dia Internacional da Pessoa Idosa", "mundo"], ["10-04", "Dia Mundial dos Animais", "mundo"],
+    ["10-05", "Dia Nacional da Micro e Pequena Empresa e Dia do Empreendedor", "negocio"],
+    ["10-10", "Dia Mundial da Saúde Mental", "mundo"], ["10-12", "Nossa Senhora Aparecida e Dia das Crianças", "feriado"],
+    ["10-15", "Dia do Professor", "brasil"], ["10-16", "Dia Mundial da Alimentação", "mundo"], ["10-31", "Halloween", "mundo"],
+    ["11-02", "Finados", "feriado"], ["11-15", "Proclamação da República", "feriado"], ["11-19", "Dia da Bandeira", "brasil"],
+    ["11-19", "Dia Internacional do Empreendedorismo Feminino", "negocio"],
+    ["11-20", "Dia Nacional de Zumbi e da Consciência Negra", "feriado"],
+    ["11-25", "Dia Internacional pela Eliminação da Violência contra a Mulher", "mundo"],
+    ["12-01", "Dia Mundial de Luta contra a Aids", "mundo"], ["12-03", "Dia Internacional das Pessoas com Deficiência", "mundo"],
+    ["12-10", "Dia dos Direitos Humanos", "mundo"], ["12-24", "Véspera de Natal", "comercio"], ["12-25", "Natal", "feriado"],
+    ["12-31", "Véspera de Ano Novo", "brasil"]
+  ];
+  var CAMPANHAS_DO_MES = { 0: "Janeiro Branco, saúde mental", 8: "Setembro Amarelo, prevenção do suicídio", 9: "Outubro Rosa, câncer de mama", 10: "Novembro Azul, saúde do homem" };
+  var TIPOS_DE_DATA = {
+    feriado: { nome: "Feriado nacional", cor: "var(--vinho)" }, ponto: { nome: "Ponto facultativo", cor: "var(--navy-suave)" },
+    mundo: { nome: "Internacional", cor: "#0b6e99" }, brasil: { nome: "Brasil", cor: "var(--verde)" },
+    comercio: { nome: "Vendas", cor: "var(--laranja)" }, negocio: { nome: "Empreendedorismo", cor: "#6a4c93" }
+  };
+  // Domingo de Páscoa pelo cálculo de Meeus, Jones e Butcher.
+  function pascoa(ano) {
+    var a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(ano, mes - 1, dia);
+  }
+  function enesimoDomingo(ano, mes, n) {
+    var d = new Date(ano, mes, 1);
+    var primeiro = 1 + ((7 - d.getDay()) % 7);
+    return new Date(ano, mes, primeiro + 7 * (n - 1));
+  }
+  function datasDoAno(ano) {
+    var lista = DATAS_FIXAS.map(function (x) {
+      var p = x[0].split("-");
+      return { data: new Date(ano, +p[0] - 1, +p[1]), nome: x[1], tipo: x[2] };
+    });
+    var pas = pascoa(ano), mais = function (dias) { return new Date(pas.getFullYear(), pas.getMonth(), pas.getDate() + dias); };
+    var quintas = new Date(ano, 10, 1), primeiraQuinta = 1 + ((4 - quintas.getDay() + 7) % 7);
+    lista.push(
+      { data: mais(-48), nome: "Carnaval, segunda-feira", tipo: "ponto" }, { data: mais(-47), nome: "Carnaval, terça-feira", tipo: "ponto" },
+      { data: mais(-46), nome: "Quarta-feira de Cinzas", tipo: "ponto" }, { data: mais(-2), nome: "Sexta-feira Santa", tipo: "feriado" },
+      { data: pas, nome: "Páscoa", tipo: "comercio" }, { data: mais(60), nome: "Corpus Christi", tipo: "ponto" },
+      { data: enesimoDomingo(ano, 4, 2), nome: "Dia das Mães", tipo: "comercio" },
+      { data: enesimoDomingo(ano, 7, 2), nome: "Dia dos Pais", tipo: "comercio" },
+      { data: new Date(ano, 10, primeiraQuinta + 22), nome: "Black Friday", tipo: "comercio" }
+    );
+    return lista.sort(function (a, b) { return a.data - b.data || a.nome.localeCompare(b.nome); });
+  }
+  var anoDatas = new Date().getFullYear(), buscaDatas = "", tipoDatas = "";
+  var NOMES_MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  var DIAS_SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  function htmlDatas() {
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var todas = datasDoAno(anoDatas);
+    var procura = chaveDoTexto(buscaDatas);
+    var lista = todas.filter(function (x) {
+      return (!tipoDatas || x.tipo === tipoDatas) && (!procura || chaveDoTexto(x.nome).indexOf(procura) !== -1);
+    });
+    var proximas = datasDoAno(hoje.getFullYear()).concat(datasDoAno(hoje.getFullYear() + 1)).filter(function (x) {
+      var dias = (x.data - hoje) / 86400000;
+      return dias >= 0 && dias <= 30;
+    });
+    var linhaData = function (x) {
+      var tp = TIPOS_DE_DATA[x.tipo], passou = x.data < hoje && anoDatas === hoje.getFullYear();
+      return '<li class="data-item' + (passou ? " passou" : "") + (+x.data === +hoje ? " hoje" : "") + '">' +
+        '<span class="data-dia">' + String(x.data.getDate()).padStart(2, "0") + "<small>" + DIAS_SEMANA[x.data.getDay()] + "</small></span>" +
+        '<span class="data-nome">' + esc(x.nome) + "</span>" +
+        '<span class="data-tipo" style="--cor: ' + tp.cor + '">' + tp.nome + "</span></li>";
+    };
+    var h = '<section class="datas">' +
+      '<div class="datas-topo"><button type="button" class="btn btn-mini" data-ano-datas="-1" aria-label="Ano anterior">‹</button>' +
+      "<h3>Datas comemorativas de " + anoDatas + "</h3>" +
+      '<button type="button" class="btn btn-mini" data-ano-datas="1" aria-label="Próximo ano">›</button>' +
+      '<input class="busca" id="busca-datas" type="search" placeholder="Buscar data" aria-label="Buscar data comemorativa" value="' + esc(buscaDatas) + '"></div>' +
+      '<div class="filtros"><button type="button" class="filtro" data-tipo-datas="" aria-pressed="' + !tipoDatas + '">Todas</button>' +
+      Object.keys(TIPOS_DE_DATA).map(function (k) {
+        return '<button type="button" class="filtro" data-tipo-datas="' + k + '" aria-pressed="' + (tipoDatas === k) + '">' + TIPOS_DE_DATA[k].nome + "</button>";
+      }).join("") + "</div>";
+    if (!buscaDatas && !tipoDatas && proximas.length) {
+      h += '<div class="datas-proximas"><h4>Nos próximos 30 dias</h4><ul>' + proximas.map(function (x) {
+        var dias = Math.round((x.data - hoje) / 86400000);
+        return '<li><b>' + (dias === 0 ? "Hoje" : dias === 1 ? "Amanhã" : "Em " + dias + " dias") + "</b> · " +
+          String(x.data.getDate()).padStart(2, "0") + "/" + String(x.data.getMonth() + 1).padStart(2, "0") + " · " + esc(x.nome) + "</li>";
+      }).join("") + "</ul></div>";
+    }
+    h += '<div class="datas-meses">';
+    for (var m = 0; m < 12; m++) {
+      var doMes = lista.filter(function (x) { return x.data.getMonth() === m; });
+      var campanha = !procura && (!tipoDatas) && CAMPANHAS_DO_MES[m];
+      if (!doMes.length && !campanha) continue;
+      h += '<article class="datas-mes"><h4>' + NOMES_MESES[m] + "</h4>" +
+        (campanha ? '<p class="datas-campanha">O mês inteiro: ' + campanha + "</p>" : "") +
+        "<ul>" + doMes.map(linhaData).join("") + "</ul></article>";
+    }
+    h += "</div>" + (lista.length ? "" : '<p class="aviso">Nenhuma data com esse nome.</p>') +
+      '<p class="aviso datas-nota">Esta é uma seleção das datas mais usadas em conteúdo, e não a lista de todas as datas que existem. Feriados estaduais e municipais ficam de fora.</p></section>';
+    return h;
+  }
   function htmlCalendario() {
     var hoje = new Date();
     if (!mesCal) mesCal = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
@@ -2334,12 +2489,18 @@
     h += '<div class="cal-grade">' + DIAS_SEMANA.map(function (d) { return '<span class="cal-semana">' + d + "</span>"; }).join("");
     var inicio = new Date(mesCal.getFullYear(), mesCal.getMonth(), 1 - mesCal.getDay());
     var chaveHoje = chaveDoDia(hoje);
+    var comemorativas = {};
+    [mesCal.getFullYear() - 1, mesCal.getFullYear(), mesCal.getFullYear() + 1].forEach(function (ano) {
+      datasDoAno(ano).forEach(function (x) { var ch = chaveDoDia(x.data); (comemorativas[ch] = comemorativas[ch] || []).push(x); });
+    });
     for (var k = 0; k < 42; k++) {
       var d = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + k);
       var chave = chaveDoDia(d);
       var doDia = porDia[chave] || [];
       h += '<div class="cal-dia cal-solta' + (d.getMonth() !== mesCal.getMonth() ? " fora" : "") + (chave === chaveHoje ? " hoje" : "") + '" data-soltar="' + chave + '">' +
-        '<span class="cal-num">' + d.getDate() + "</span>" + doDia.map(cartaoCal).join("") + "</div>";
+        '<span class="cal-num">' + d.getDate() + "</span>" + (comemorativas[chave] || []).map(function (x) {
+          return '<span class="cal-comemora" title="' + esc(x.nome) + '">' + esc(x.nome) + "</span>";
+        }).join("") + doDia.map(cartaoCal).join("") + "</div>";
     }
     h += "</div></section></div>";
     return h;
@@ -3439,14 +3600,24 @@
       (lugarTodos ? plural(total, "roteiro em " + nomeLugar, "roteiros em " + nomeLugar) : plural(total, "roteiro guardado", "roteiros guardados")) +
       (vistaTodos === "lista" ? " · " + { titulo: "em ordem de título", recentes: "dos mais recentes para os mais antigos", antigos: "dos mais antigos para os mais recentes" }[ordemTodos]
         : vistaTodos === "insights" ? " · " + Object.keys(metricas).length + " " + plural(Object.keys(metricas).length, "post com métricas", "posts com métricas")
+        : vistaTodos === "datas" ? " · datas comemorativas"
         : " · " + quantosEm("publicar") + " no calendário") + "</span></div>" +
       '<div class="topo-direita"><div class="vistas-mini">' +
         '<button type="button" class="btn btn-mini" data-vista="calendario" aria-pressed="' + (vistaTodos === "calendario") + '">Calendário (' +
           roteirosVivos().filter(function (r) { return r.aPublicar; }).length + ")</button>" +
         '<button type="button" class="btn btn-mini" data-vista="insights" aria-pressed="' + (vistaTodos === "insights") + '">Insights (' +
-          Object.keys(metricas).length + ")</button></div>" +
+          Object.keys(metricas).length + ")</button>" +
+        '<button type="button" class="btn btn-mini" data-vista="datas" aria-pressed="' + (vistaTodos === "datas") + '">Datas comemorativas</button></div>' +
       (vistaTodos === "lista" ? '<input class="busca busca-todos" id="busca-todos" type="search" placeholder="Buscar em tudo" aria-label="Buscar em todos os roteiros e ideias" title="Procura no título, no código, no texto na tela, na legenda e no texto dos roteiros, em todos os lugares, e no texto das ideias" value="' + esc(buscaTodos) + '">' : "") + "</div></div>" +
       htmlVistas(roteirosVivos().length, roteirosVivos().filter(function (r) { return r.aPublicar; }).length);
+    if (vistaTodos === "datas") {
+      h += htmlDatas() + "</div>";
+      $("editor").innerHTML = h;
+      atualizarContagens();
+      var cbd = $("busca-datas");
+      if (cbd && buscaDatas) { cbd.focus(); try { cbd.setSelectionRange(9999, 9999); } catch (err) {} }
+      return;
+    }
     if (vistaTodos === "insights") {
       h += htmlInsights() + "</div>";
       $("editor").innerHTML = h;
@@ -5714,6 +5885,7 @@
     if (el.id === "metricas-texto") { crescer(el); return; }
     if (el.id === "gia-chave") return;
     if (el.id === "gia-pedido") { if (atual) { atual.pedidoGancho = el.value; agendarSalvar(); } crescer(el); return; }
+    if (el.id === "busca-datas") { buscaDatas = el.value; renderTodos(); return; }
     if (el.id === "busca-insights") {
       buscaInsights = el.value.trim();
       var posIns = el.selectionStart;
@@ -6162,6 +6334,10 @@
     }
     var bsit = e.target.closest("[data-situacao-todos]");
     if (bsit) { situacaoTodos = bsit.dataset.situacaoTodos; if (situacaoTodos) lugarTodos = ""; renderTodos(); return; }
+    var bano = e.target.closest("[data-ano-datas]");
+    if (bano) { anoDatas += +bano.dataset.anoDatas; renderTodos(); return; }
+    var btd = e.target.closest("[data-tipo-datas]");
+    if (btd) { tipoDatas = btd.dataset.tipoDatas; renderTodos(); return; }
     if (e.target.closest("#abrir-tema")) {
       abrirTema = !abrirTema;
       gravarLocal(CHAVE_TEMA, abrirTema ? "1" : "0");
