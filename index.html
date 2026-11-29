@@ -6584,6 +6584,10 @@
       if (!confirmarDuasVezes(bmud, "Clique de novo para passar", TIPOS[destino].nome)) return;
       bmud.dataset.confirmar = "";
       salvarPendente();
+      // guarda onde a barra de troca estava na tela, para a página continuar no mesmo ponto depois da troca
+      var barraAntes = document.querySelector(".mudar");
+      var alturaAntes = barraAntes ? barraAntes.getBoundingClientRect().top : null;
+      var rolagemAntes = window.scrollY;
       if (!converterFormato(atual, destino)) return;
       acervo[atual.id] = atual;
       abaAtual = destino;
@@ -6596,7 +6600,9 @@
       renderLista();
       agendarSalvar();
       mostrarEstado("salvando", "Roteiro passado para " + TIPOS[destino].nome);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      var barraDepois = document.querySelector(".mudar");
+      if (barraDepois && alturaAntes != null) window.scrollTo(0, window.scrollY + barraDepois.getBoundingClientRect().top - alturaAntes);
+      else window.scrollTo(0, rolagemAntes);
       return;
     }
     var best = e.target.closest("[data-estagio]");
