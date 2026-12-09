@@ -574,6 +574,8 @@
   .btn-estagio.estagio-pronto[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); }
   .btn-estagio.estagio-teleprompter[aria-pressed="true"] { background: #6a4c93; border-color: #6a4c93; }
   .btn-estagio.estagio-publicar[aria-pressed="true"] { background: #0b6e99; border-color: #0b6e99; }
+  .btn-estagio.estagio-depois { border-style: dashed; }
+  .btn-estagio.estagio-depois[aria-pressed="true"] { background: #8a6a1f; border-color: #8a6a1f; border-style: solid; }
   .btn-estagio.estagio-publicado[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); }
   .estagios-editor { padding-top: 16px; border-top: 1px solid var(--linha); }
   .mudar-situacao { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -2140,12 +2142,13 @@
     { chave: "rascunho", nome: "Não pronto", curto: "Não pronto" },
     { chave: "pronto", nome: "Pronto para publicar", curto: "Pronto" },
     { chave: "teleprompter", nome: "Teleprompter", curto: "Teleprompter" },
+    { chave: "depois", nome: "Depois", curto: "Depois" },
     { chave: "publicar", nome: "Calendário", curto: "Calendário" },
     { chave: "publicado", nome: "Publicado", curto: "Publicado" }
   ];
   function nomeDoEstagio(ch) { var e = ESTAGIOS.filter(function (x) { return x.chave === ch; })[0]; return e ? e.nome : ""; }
   function situacaoDe(r) {
-    return r.publicado ? "publicado" : r.aPublicar ? "publicar" : r.teleprompter ? "teleprompter" : r.pronto ? "pronto" : "rascunho";
+    return r.publicado ? "publicado" : noDepois(r) ? "depois" : r.aPublicar ? "publicar" : r.teleprompter ? "teleprompter" : r.pronto ? "pronto" : "rascunho";
   }
   // Escolher um estágio traz o roteiro de volta para o trabalho: ele sai do Depois e do Arquivo.
   // Publicado leva para Publicados e mantém a data do calendário.
@@ -2153,6 +2156,7 @@
     rascunho: "Ainda em escrita",
     pronto: "Texto pronto, ainda não foi para o teleprompter",
     teleprompter: "Já está no teleprompter, falta gravar",
+    depois: "Fica para gravar depois. Sai das listas de trabalho e vai para o Depois",
     publicar: "Gravado e esperando o dia, ou com o dia marcado. Abre o calendário",
     publicado: "Já foi ao ar. Vai para Publicados e continua no dia dele no calendário"
   };
@@ -2164,6 +2168,7 @@
     c.etiquetas = (c.etiquetas || []).filter(function (n) { return n !== "Depois"; });
     delete c.depois; delete c.arquivado; delete c.publicado;
     if (est === "publicado") c.publicado = true;
+    if (est === "depois") c.depois = true;
   }
   var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   var DIAS_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -3591,7 +3596,7 @@
     var filtros = [["", "Todos"]].concat(QUADRANTE.map(function (t) { return [t, TIPOS[t].nome]; }));
     var quantosEm = function (sit) { return universo.filter(function (r) { return situacaoDe(r) === sit; }).length; };
     var situacoes = [["", "Todas (" + total + ")"]].concat(ESTAGIOS.filter(function (e) {
-      return e.chave !== "publicado" || quantosEm("publicado");
+      return (e.chave !== "publicado" && e.chave !== "depois") || quantosEm(e.chave);
     }).map(function (e) { return [e.chave, e.nome + " (" + quantosEm(e.chave) + ")"]; })).concat([["revisar", "A revisar (" + revisar + ")"]]);
     var nomeSituacao = { revisar: "A revisar" };
     ESTAGIOS.forEach(function (e) { nomeSituacao[e.chave] = e.nome; });
@@ -3684,9 +3689,7 @@
       '<div class="barra-linha barra-acoes">' +
       '<div class="destinos">' +
       '<button type="button" class="btn" id="voltar-lote"' + trava + ' title="Devolve o assunto para as ideias e apaga os roteiros escolhidos">Voltar para ideias</button>' +
-      '<button type="button" class="btn btn-depois" data-mandar="depois"' + trava +
-        ' title="Tira os roteiros escolhidos das listas normais e guarda no Depois">' +
-        (todosJaNoLugar("depois") ? "Tirar do depois" : "Para depois") + "</button>" +
+
       '<button type="button" class="btn btn-arquivado" data-mandar="arquivado"' + trava +
         ' title="Tira os roteiros escolhidos das listas normais e guarda no Arquivo">' +
         (todosJaNoLugar("arquivado") ? "Tirar do arquivo" : "Arquivar") + "</button>" +
@@ -3860,7 +3863,7 @@
     var fg = $("filtros-gaveta");
     if (fg) {
       var quantosNa = function (ch) { return lista.filter(function (r) { return situacaoDe(r) === ch; }).length; };
-      var linhaSituacao = [["", "Todos (" + total + ")"]].concat(ESTAGIOS.filter(function (e) { return e.chave !== "publicado"; })
+      var linhaSituacao = [["", "Todos (" + total + ")"]].concat(ESTAGIOS.filter(function (e) { return e.chave !== "publicado" && e.chave !== "depois"; })
         .map(function (e) { return [e.chave, e.curto + " (" + quantosNa(e.chave) + ")"]; }))
         .map(function (f) {
           return '<button type="button" class="filtro filtro-mini' + (f[0] === "pronto" ? " filtro-pronto" : "") +
