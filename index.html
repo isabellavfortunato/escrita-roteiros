@@ -1206,9 +1206,9 @@
     "Minha história": "#4338a0", "DPS": "#134e4a", "Skill": "#2563eb", "Venda": "#a8480f", "Depois": "#5a5470", "Novas": "#65a30d"
   };
   function comCor(nomes) { return nomes.map(function (n) { return { nome: n, cor: COR_ETIQUETA[n] }; }); }
-  // "Novas" existe só nas ideias, para marcar as que acabaram de entrar
+  // "Novas" marca as ideias e os roteiros que acabaram de entrar; ela não conta como tema
   var ETIQUETAS = comCor(["Novas", "POV", "TDAH", "Claude", "Empresa", "Mentalidade", "Produtividade", "Posicionamento", "Joana", "Lista", "DPS", "Skill", "Venda"]);
-  var ETIQUETAS_ROTEIRO = comCor(["Financeiro", "Cliente & Vendas", "Precificação", "Marketing", "Cobrança & Inadimplência",
+  var ETIQUETAS_ROTEIRO = comCor(["Novas", "Financeiro", "Cliente & Vendas", "Precificação", "Marketing", "Cobrança & Inadimplência",
     "RH", "Produtividade", "Posicionamento", "Minha história", "Mentalidade", "Claude", "POV", "TDAH", "Empresa", "Joana", "Lista", "DPS", "Skill", "Venda"]);
   var LIMITE_IDEIA = 100;
   var LIMITE_IMPORTACAO = 500;
@@ -2309,7 +2309,7 @@
   }
   // No cartão do calendário: o tema do roteiro e a cor da roupa escolhida para a gravação.
   function etiquetasDoCartao(r) {
-    var tema = emOrdem(r.etiquetas || [], ETIQUETAS_ROTEIRO)[0];
+    var tema = emOrdem(r.etiquetas || [], ETIQUETAS_ROTEIRO).filter(function (n) { return n !== "Novas"; })[0];
     var roupa = roupaDe(r.corRoupa);
     if (!tema && !roupa) return "";
     return '<span class="cal-card-etiquetas">' +
@@ -3390,7 +3390,7 @@
       };
       if (r) {
         junta(porFormato, TIPOS[r.tipo].nome);
-        var temas = emOrdem(r.etiquetas || [], ETIQUETAS_ROTEIRO);
+        var temas = emOrdem(r.etiquetas || [], ETIQUETAS_ROTEIRO).filter(function (n) { return n !== "Novas"; });
         if (temas.length) temas.forEach(function (t) { junta(porTema, t); });
         else junta(porTema, "Sem tema");
       } else junta(porFormato, "Sem roteiro ligado");
