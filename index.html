@@ -1417,7 +1417,7 @@
       ideias = novo;
       var mudou = antes !== Object.keys(ideias).sort().join(",");
       var focoNasIdeias = document.activeElement && document.activeElement.closest && document.activeElement.closest("#ideias");
-      if (!carregouIdeias) { carregouIdeias = true; if (abaAtual === "ideias") renderIdeias(); }
+      if (!carregouIdeias) { carregouIdeias = true; if (abaAtual === "ideias") renderIdeias(); receberIdeiaDoEndereco(); }
       else if (abaAtual === "ideias" && mudou && !focoNasIdeias) renderIdeias();
       atualizarContagens();
     }, erroEscuta));
@@ -5382,6 +5382,38 @@
       else mostrarEstado("salvo", feitas + " " + plural(feitas, "ideia importada", "ideias importadas") + (repetidas ? ", " + repetidas + " " + plural(repetidas, "já estava na lista", "já estavam na lista") : ""));
       renderIdeias();
     });
+  }
+  /* ---------- Ideia que chega pelo endereço ----------
+     O atalho do iPhone abre o caderno com ?ideia=texto ditado. Depois que as ideias carregam, o texto vira uma ideia
+     nova no topo, com a etiqueta Novas, e o endereço é limpo para a ideia não entrar de novo ao recarregar. */
+  var ideiaDoEndereco = (function () {
+    try { return (new URLSearchParams(location.search).get("ideia") || "").trim(); } catch (e) { return ""; }
+  })();
+  function receberIdeiaDoEndereco() {
+    if (!ideiaDoEndereco || !arm) return;
+    var texto = ideiaDoEndereco.replace(/\s+/g, " ").trim();
+    ideiaDoEndereco = "";
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    if (!texto) return;
+    texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+    abaAtual = "ideias";
+    gravarLocal(CHAVE_ABA, abaAtual);
+    verArquivadas = false;
+    if (textosJaGuardados()[texto.toLowerCase()]) {
+      aplicarAba();
+      mostrarEstado("salvo", "Essa ideia já estava na lista");
+      return;
+    }
+    var agora = new Date().toISOString();
+    var nova = { id: novoId(), texto: texto, etiquetas: ["Novas"], criado: agora, atualizado: agora };
+    var m = menorOrdem();
+    if (m !== null) nova.ordem = m - 1000;
+    ideias[nova.id] = nova;
+    arm.salvar("ideias", nova.id, limpo(nova)).then(avisarSalvo)
+      .catch(function () { mostrarEstado("erro", "Não foi possível guardar a ideia ditada. Confira a conexão."); });
+    aplicarAba();
+    window.scrollTo(0, 0);
+    mostrarEstado("salvando", "Ideia ditada guardada nas ideias");
   }
   // Duplicar: a cópia nasce como rascunho, com o mesmo texto e as mesmas etiquetas.
   function duplicarIdeia(ideia) {
