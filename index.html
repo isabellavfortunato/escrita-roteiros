@@ -1238,6 +1238,20 @@
   var carregou = false, carregouIdeias = false;
   var abaAtual = lerLocal(CHAVE_ABA) || "ideias";
   if (!TIPOS[abaAtual]) abaAtual = "ideias";
+  // Ideia que chega pelo endereço (?ideia=texto), vinda do atalho do iPhone.
+  // Entra nas ideias com a etiqueta Novas assim que as ideias carregam.
+  var ideiaDaUrl = (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (!p.has("ideia")) return "";
+      var t = (p.get("ideia") || "").trim();
+      p.delete("ideia");
+      var q = p.toString();
+      history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+      return t;
+    } catch (e) { return ""; }
+  })();
+  if (ideiaDaUrl) abaAtual = "ideias";
   var timerSalvar = null, pendente = null;
   var timersIdeia = {};
   var busca = "", buscaIdeias = "";
@@ -1417,7 +1431,7 @@
       ideias = novo;
       var mudou = antes !== Object.keys(ideias).sort().join(",");
       var focoNasIdeias = document.activeElement && document.activeElement.closest && document.activeElement.closest("#ideias");
-      if (!carregouIdeias) { carregouIdeias = true; if (abaAtual === "ideias") renderIdeias(); }
+      if (!carregouIdeias) { carregouIdeias = true; registrarIdeiaDaUrl(); if (abaAtual === "ideias") renderIdeias(); }
       else if (abaAtual === "ideias" && mudou && !focoNasIdeias) renderIdeias();
       atualizarContagens();
     }, erroEscuta));
@@ -4898,6 +4912,24 @@
       }
       return (b.criado || "").localeCompare(a.criado || "");
     });
+  }
+  function registrarIdeiaDaUrl() {
+    if (!ideiaDaUrl || !arm) return;
+    var texto = ideiaDaUrl;
+    ideiaDaUrl = "";
+    if (textosJaGuardados()[texto.toLowerCase()]) {
+      mostrarEstado("neutro", "Essa ideia já estava guardada.");
+      return;
+    }
+    var agora = new Date().toISOString();
+    var item = { id: novoId(), texto: texto, criado: agora, atualizado: agora, etiquetas: ["Novas"] };
+    var topo = menorOrdem();
+    if (topo !== null) item.ordem = topo - 1000;
+    ideias[item.id] = item;
+    mostrarEstado("salvando", "Guardando a ideia que veio do atalho");
+    arm.salvar("ideias", item.id, limpo(item)).then(avisarSalvo)
+      .catch(function () { mostrarEstado("erro", "Não foi possível guardar a ideia do atalho. Confira a conexão."); });
+    atualizarContagens();
   }
   function menorOrdem() {
     var m = null;
