@@ -1203,10 +1203,11 @@
     "Joana": "#9c3773", "Lista": "#0b6e99",
     "Financeiro": "#6b4a2b", "Cliente & Vendas": "#0f7a8c", "Precificação": "#4b5563",
     "Marketing": "#c0266d", "Cobrança & Inadimplência": "#7f1d1d", "RH": "#6b7a1f",
-    "Minha história": "#4338a0", "DPS": "#134e4a", "Skill": "#2563eb", "Venda": "#a8480f", "Depois": "#5a5470"
+    "Minha história": "#4338a0", "DPS": "#134e4a", "Skill": "#2563eb", "Venda": "#a8480f", "Depois": "#5a5470", "Novas": "#65a30d"
   };
   function comCor(nomes) { return nomes.map(function (n) { return { nome: n, cor: COR_ETIQUETA[n] }; }); }
-  var ETIQUETAS = comCor(["POV", "TDAH", "Claude", "Empresa", "Mentalidade", "Produtividade", "Posicionamento", "Joana", "Lista", "DPS", "Skill", "Venda"]);
+  // "Novas" existe só nas ideias, para marcar as que acabaram de entrar
+  var ETIQUETAS = comCor(["Novas", "POV", "TDAH", "Claude", "Empresa", "Mentalidade", "Produtividade", "Posicionamento", "Joana", "Lista", "DPS", "Skill", "Venda"]);
   var ETIQUETAS_ROTEIRO = comCor(["Financeiro", "Cliente & Vendas", "Precificação", "Marketing", "Cobrança & Inadimplência",
     "RH", "Produtividade", "Posicionamento", "Minha história", "Mentalidade", "Claude", "POV", "TDAH", "Empresa", "Joana", "Lista", "DPS", "Skill", "Venda"]);
   var LIMITE_IDEIA = 100;
