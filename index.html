@@ -131,10 +131,11 @@
   .grv-conta small { font-family: inherit; font-size: 20px; color: var(--navy-suave); }
   .grv-barra { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; margin-bottom: 4px; }
   .grv-barra span { display: block; height: 100%; background: #c14b21; }
-  .grv-pos { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 34px; padding: 4px 6px; border: 1px dashed var(--linha-forte); border-radius: 8px; font-size: 13px; }
+  .grv-pos { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 4px; min-height: 34px; padding: 4px 6px 4px 3px; border: 1px dashed var(--linha-forte); border-radius: 8px; font-size: 13px; }
   .grv-pos.cheia { border-style: solid; border-color: var(--linha); background: var(--fundo); cursor: pointer; }
   .grv-pos.cheia:hover { border-color: #c14b21; }
-  .grv-num { font-variant-numeric: tabular-nums; color: var(--navy-fraco); text-align: right; font-size: 12px; }
+  .grv-num { font-variant-numeric: tabular-nums; color: var(--navy-fraco); text-align: left; font-size: 12px; align-self: start; padding-top: 2px; }
+  .grv-pos:not(.cheia) .grv-num { align-self: center; padding-top: 0; }
   .grv-tit { min-width: 0; display: flex; flex-direction: column; }
   .grv-tit b { font-weight: 600; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .grv-tit span { font-size: 11px; color: var(--navy-fraco); }
@@ -3856,15 +3857,14 @@
       '<div class="grv-barra"><span style="width: ' + Math.round(ocupadas / META_SEMANA * 100) + '%"></span></div>';
     for (var i = 0; i < META_SEMANA; i++) {
       var r = fila[i];
-      if (!r) { h += '<div class="grv-pos"><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span><span></span></div>'; continue; }
+      if (!r) { h += '<div class="grv-pos"><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span></div>'; continue; }
       var tp = situacaoDe(r) === "teleprompter";
-      h += '<div class="grv-pos cheia" data-abrir="' + r.id + '" title="Abrir o roteiro"><span class="grv-num">' + (i + 1) + "</span>" +
+      h += '<div class="grv-pos cheia" data-abrir="' + r.id + '" title="' + esc((r.titulo || "").trim() || "Sem título") + '"><span class="grv-num">' + (i + 1) + "</span>" +
         '<span class="grv-tit"><b>' + esc((r.titulo || "").trim() || "Sem título") + "</b><span>" + esc(TIPOS[r.tipo].nome) +
-        (tp ? ' · <span class="tp">Teleprompter</span>' : " · Pronto") + "</span></span>" +
-        '<button type="button" class="grv-gravado" data-gravado="' + r.id + '" title="Marca como gravado e libera a posição">Gravado</button></div>';
+        (tp ? ' · <span class="tp">Teleprompter</span>' : " · Pronto") + "</span></span></div>";
     }
     if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
-    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar ou Teleprompter. Depois de gravar, toque em Gravado.</p></aside>';
+    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar ou Teleprompter. Depois de gravar, abra o roteiro e escolha o estágio Gravado.</p></aside>';
 
     var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
     var nomeSemana = semanaGrav.getDate() + (semanaGrav.getMonth() !== fim.getMonth() ? " de " + MESES[semanaGrav.getMonth()] : "") +
