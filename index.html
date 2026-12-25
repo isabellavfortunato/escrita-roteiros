@@ -143,6 +143,7 @@
   .grv-tit .tp { color: #6a4c93; font-weight: 600; }
   .grv-gravado { font-size: 11px; padding: 3px 7px; border: 1px solid #c14b21; color: #a63f1b; background: transparent; border-radius: 6px; }
   .grv-gravado:hover { background: #c14b21; color: #ffffff; }
+  .grv-docx { margin-top: 6px; width: 100%; }
   .grv-extra { margin: 6px 0 0; font-size: 12px; color: var(--navy-suave); }
   .grv-semana { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .grv-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -3865,6 +3866,8 @@
         '<span class="grv-bola' + (tp ? " tp" : "") + '" title="' + (tp ? "Teleprompter" : "Pronto para publicar") + '"></span></div>';
     }
     if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
+    h += '<button type="button" class="btn btn-laranja grv-docx" id="grv-docx"' + (ocupadas ? "" : " disabled") +
+      ' title="Baixa num documento do Word os roteiros da lista, na ordem das posições">Exportar em docx</button>';
     h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado.</p></aside>';
 
     var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
@@ -6292,6 +6295,7 @@
       renderCalendarioGravacao();
       return;
     }
+    if (e.target.id === "grv-docx") { baixarDocx(paraGravar().slice(0, META_SEMANA)); return; }
     if (e.target.id === "grv-atualizar") { buscarAgendaMet(true); renderCalendarioGravacao(); return; }
     var bfmt = e.target.closest("[data-formatar]");
     if (bfmt) {
