@@ -1,0 +1,741 @@
+{
+ "atualizado": "2026-12-25T11:58-03:00",
+ "posts": [
+  {
+   "dia": "2026-12-14",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "publicado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-14",
+   "hora": "14:00",
+   "titulo": "Eu uso o Claude para não passar o sábado faxinando",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-16",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "publicado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-16",
+   "hora": "14:00",
+   "titulo": "A conta do churrasco eu deixo com o Claude",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-17",
+   "hora": "10:00",
+   "titulo": "Coaching e Mentoria",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-17",
+   "hora": "14:00",
+   "titulo": "Nutricionista",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-17",
+   "hora": "17:00",
+   "titulo": "Doceira",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-18",
+   "hora": "10:00",
+   "titulo": "Esmalteria",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-18",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "publicado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-18",
+   "hora": "14:00",
+   "titulo": "As listas que organizam a minha vida",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-18",
+   "hora": "17:00",
+   "titulo": "Painel de Estudos",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-19",
+   "hora": "10:00",
+   "titulo": "Psicóloga",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "youtube",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "teste",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-21",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "publicado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-21",
+   "hora": "14:00",
+   "titulo": "Fiz doutorado sem IA. Hoje eu estudaria assim",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "publicado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "14:00",
+   "titulo": "Fui convidada para um podcast. E agora?",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "publicado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-23",
+   "hora": "14:15",
+   "titulo": "O Claude faz 80% do meu trabalho, mas nenhuma IA dá conta de tudo sozinha.",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "publicado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "erro"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-25",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-25",
+   "hora": "14:00",
+   "titulo": "Se preparando para conversas difíceis",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-28",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-28",
+   "hora": "14:00",
+   "titulo": "O Claude não se chateia",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2026-12-30",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2026-12-30",
+   "hora": "14:00",
+   "titulo": "Conversa longa demais com o Claude é uma red flag",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-01",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-01",
+   "hora": "14:00",
+   "titulo": "Eu perdia o papel. Agora o Claude me avisa",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-04",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-04",
+   "hora": "14:00",
+   "titulo": "Como conversar com o Claude",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-06",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-06",
+   "hora": "14:00",
+   "titulo": "A minha área de trabalho estava assim",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-08",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-08",
+   "hora": "14:00",
+   "titulo": "Voltei a estudar com um plano feito pelo Claude",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-11",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-11",
+   "hora": "14:00",
+   "titulo": "Eu peço para o Claude me entrevistar",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-13",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-13",
+   "hora": "14:00",
+   "titulo": "Quando a resposta vem bonita e vazia, a culpa não é dele",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-15",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-15",
+   "hora": "14:00",
+   "titulo": "Os posts que você salva e nunca mais olha",
+   "redes": [
+    {
+     "rede": "instagram",
+     "situacao": "agendado"
+    },
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-18",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-18",
+   "hora": "14:00",
+   "titulo": "Documento que chega e você não entende",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-20",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-20",
+   "hora": "14:00",
+   "titulo": "Você também guarda recibo no bolso",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-22",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-22",
+   "hora": "14:00",
+   "titulo": "Coisas que você pode fazer com o Claude e você nem sabia",
+   "redes": [
+    {
+     "rede": "tiktok",
+     "situacao": "agendado"
+    }
+   ],
+   "google": false
+  },
+  {
+   "dia": "2027-01-25",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-27",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-01-29",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-02-01",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-02-03",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-02-05",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  },
+  {
+   "dia": "2027-02-08",
+   "hora": "12:00",
+   "titulo": "",
+   "redes": [
+    {
+     "rede": "gmb",
+     "situacao": "agendado"
+    }
+   ],
+   "google": true
+  }
+ ]
+}

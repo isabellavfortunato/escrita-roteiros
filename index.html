@@ -115,6 +115,58 @@
   .quad .contagem { margin-left: auto; font-size: 13px; color: var(--navy-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .quad .contagem strong { font-size: 15px; color: var(--navy); }
 
+  /* Calendário de gravação: a faixa verde-oliva acima de Ideias e Roteiros */
+  .nav-calendario { background: #5c6b2e; }
+  .nav-calendario:hover { background: #4d5a26; }
+  .nav-calendario .sub, .nav-calendario .nav-ideias-conta span { color: #dfe5c8; }
+  .nav-calendario .nav-ideias-conta strong, .nav-calendario .nav-ideias-nome b i { color: #f1e7c6; }
+  .nav-calendario .nav-ideias-conta strong { white-space: nowrap; }
+  @media (max-width: 700px) { .nav-calendario .nav-ideias-conta strong { font-size: 30px; } .nav-calendario .nav-ideias-nome b { font-size: 40px; } }
+  .nav-calendario[aria-selected="true"] { box-shadow: inset 0 -5px 0 #f1e7c6; }
+  .ideias-wrap.grv-wrap { max-width: 1500px; }
+  .grv { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .grv-fila { background: var(--papel); border: 1px solid var(--linha); border-top: 5px solid #5c6b2e; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 8px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  .grv-fila h3 { margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #4d5a26; }
+  .grv-conta { font-family: var(--display); font-size: 40px; line-height: 1; color: #5c6b2e; }
+  .grv-conta small { font-family: inherit; font-size: 20px; color: var(--navy-suave); }
+  .grv-barra { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; margin-bottom: 4px; }
+  .grv-barra span { display: block; height: 100%; background: #5c6b2e; }
+  .grv-pos { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 34px; padding: 4px 6px; border: 1px dashed var(--linha-forte); border-radius: 8px; font-size: 13px; }
+  .grv-pos.cheia { border-style: solid; border-color: var(--linha); background: var(--fundo); cursor: pointer; }
+  .grv-pos.cheia:hover { border-color: #5c6b2e; }
+  .grv-num { font-variant-numeric: tabular-nums; color: var(--navy-fraco); text-align: right; font-size: 12px; }
+  .grv-tit { min-width: 0; display: flex; flex-direction: column; }
+  .grv-tit b { font-weight: 600; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grv-tit span { font-size: 11px; color: var(--navy-fraco); }
+  .grv-tit .tp { color: #6a4c93; font-weight: 600; }
+  .grv-gravado { font-size: 11px; padding: 3px 7px; border: 1px solid #5c6b2e; color: #4d5a26; background: transparent; border-radius: 6px; }
+  .grv-gravado:hover { background: #5c6b2e; color: #ffffff; }
+  .grv-extra { margin: 6px 0 0; font-size: 12px; color: var(--navy-suave); }
+  .grv-semana { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .grv-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .grv-topo strong { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: .03em; color: var(--navy); margin-right: auto; }
+  .grv-meta { font-size: 13px; color: var(--navy-suave); }
+  .grv-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .grv-dia { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px; min-height: 220px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .grv-dia.hoje { border-color: #5c6b2e; box-shadow: 0 0 0 1px #5c6b2e; }
+  .grv-dia-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+  .grv-dia-topo b { font-size: 13px; color: var(--navy); }
+  .grv-dia-topo span { font-size: 11px; color: var(--navy-fraco); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grv-dia-topo span.completo { color: #4d5a26; font-weight: 700; }
+  .grv-post { border-left: 3px solid #5c6b2e; background: var(--fundo); border-radius: 6px; padding: 5px 6px; font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+  .grv-post.publicado { opacity: .6; }
+  .grv-post.erro { border-left-color: var(--vermelho); }
+  .grv-post.google { border-left-color: var(--linha-forte); background: transparent; color: var(--navy-fraco); }
+  .grv-post .hora { font-variant-numeric: tabular-nums; color: var(--navy-fraco); font-size: 11px; }
+  .grv-post .tit { color: var(--navy); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+  .grv-redes { display: flex; flex-wrap: wrap; gap: 3px; }
+  .grv-rede { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: var(--cor, #4b5563); color: #ffffff; }
+  .grv-rede.erro { background: var(--vermelho); }
+  .grv-vazio { font-size: 12px; color: var(--navy-fraco); }
+  .grv-aviso { font-size: 12.5px; color: var(--navy-suave); }
+  @media (max-width: 1100px) { .grv-dias { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 800px) { .grv { grid-template-columns: minmax(0, 1fr); } .grv-fila { position: static; max-height: none; } .grv-dia { min-height: 0; } }
+
   /* Corpo */
   .corpo { display: grid; grid-template-columns: var(--gaveta, 290px) 7px minmax(0, 1fr); min-height: calc(100vh - 150px); }
   /* A linha entre a lista e o roteiro: arraste para mudar a largura, ou clique duas vezes para voltar ao normal. */
@@ -1237,7 +1289,7 @@
   var metricas = {};        // métricas dos posts por id
   var carregou = false, carregouIdeias = false;
   var abaAtual = lerLocal(CHAVE_ABA) || "ideias";
-  if (!TIPOS[abaAtual]) abaAtual = "ideias";
+  if (!TIPOS[abaAtual] && abaAtual !== "calendario") abaAtual = "ideias";
   var timerSalvar = null, pendente = null;
   var timersIdeia = {};
   var busca = "", buscaIdeias = "";
@@ -1248,7 +1300,7 @@
   var virandoId = null;   // ideia que está escolhendo o destino
   var virandoLote = false; // as ideias escolhidas estão escolhendo o destino
   var buscaTodos = "", filtroTodos = "", situacaoTodos = "", temasTodos = {}, loteMarcadas = {};
-  var vistaTodos = { calendario: 1, insights: 1 }[lerLocal(CHAVE_VISTA)] ? lerLocal(CHAVE_VISTA) : "lista";
+  var vistaTodos = { insights: 1 }[lerLocal(CHAVE_VISTA)] ? lerLocal(CHAVE_VISTA) : "lista";
   var mesCal = null, calAberto = null, timerCal = null, calPubAberto = true;
   var carregouMetricas = false, importarMetricas = false, prevMetricas = null, erroImportar = "", timerMetrica = null;
   var filtroRede = "", filtroPago = "", ordemInsights = "visualizacoes", redePadrao = "ig", buscaInsights = "";
@@ -1405,8 +1457,9 @@
       if (!carregou) {
         carregou = true;
         clearTimeout(timerDemora);
-        if (abaAtual !== "ideias") abrirMaisRecente();
-      }
+        if (abaAtual === "calendario") renderCalendarioGravacao();
+        else if (abaAtual !== "ideias") abrirMaisRecente();
+      } else if (abaAtual === "calendario") renderCalendarioGravacao();
       renderLista();
     }, erroEscuta));
     desligar.push(arm.ouvir("ideias", function (m) {
@@ -2144,7 +2197,7 @@
     { chave: "pronto", nome: "Pronto para publicar", curto: "Pronto" },
     { chave: "teleprompter", nome: "Teleprompter", curto: "Teleprompter" },
     { chave: "depois", nome: "Depois", curto: "Depois" },
-    { chave: "publicar", nome: "Calendário", curto: "Calendário" },
+    { chave: "publicar", nome: "Gravado", curto: "Gravado" },
     { chave: "publicado", nome: "Publicado", curto: "Publicado" }
   ];
   function nomeDoEstagio(ch) { var e = ESTAGIOS.filter(function (x) { return x.chave === ch; })[0]; return e ? e.nome : ""; }
@@ -2158,7 +2211,7 @@
     pronto: "Texto pronto, ainda não foi para o teleprompter",
     teleprompter: "Já está no teleprompter, falta gravar",
     depois: "Fica para gravar depois. Sai das listas de trabalho e vai para o Depois",
-    publicar: "Gravado e esperando o dia, ou com o dia marcado. Abre o calendário",
+    publicar: "Já foi gravado. Sai da lista de gravação do Calendário",
     publicado: "Já foi ao ar. Vai para Publicados e continua no dia dele no calendário"
   };
   function definirEstagio(c, est) {
@@ -3607,10 +3660,8 @@
       (vistaTodos === "lista" ? " · " + { titulo: "em ordem de título", recentes: "dos mais recentes para os mais antigos", antigos: "dos mais antigos para os mais recentes" }[ordemTodos]
         : vistaTodos === "insights" ? " · " + Object.keys(metricas).length + " " + plural(Object.keys(metricas).length, "post com métricas", "posts com métricas")
         : vistaTodos === "datas" ? " · datas comemorativas"
-        : " · " + quantosEm("publicar") + " no calendário") + "</span></div>" +
+        : "") + "</span></div>" +
       '<div class="topo-direita"><div class="vistas-mini">' +
-        '<button type="button" class="btn btn-mini" data-vista="calendario" aria-pressed="' + (vistaTodos === "calendario") + '">Calendário (' +
-          roteirosVivos().filter(function (r) { return r.aPublicar; }).length + ")</button>" +
         '<button type="button" class="btn btn-mini" data-vista="insights" aria-pressed="' + (vistaTodos === "insights") + '">Insights (' +
           Object.keys(metricas).length + ")</button>" +
         '<button type="button" class="btn btn-mini" data-vista="datas" aria-pressed="' + (vistaTodos === "datas") + '">Datas comemorativas</button></div>' +
@@ -3630,14 +3681,6 @@
       atualizarContagens();
       var campoBusca = $("busca-insights");
       if (campoBusca && buscaInsights) { campoBusca.focus(); try { campoBusca.setSelectionRange(9999, 9999); } catch (err) {} }
-      return;
-    }
-    if (vistaTodos === "calendario") {
-      h += htmlCalendario() + "</div>";
-      $("editor").innerHTML = h;
-      atualizarContagens();
-      var campoCal = $("cal-titulo");
-      if (campoCal && calFoco) { campoCal.focus(); calFoco = false; }
       return;
     }
     h += '<div class="filtros" role="group" aria-label="Filtrar por situação">' +
@@ -3767,8 +3810,102 @@
     atualizarContagens();
   }
 
+  /* ---------- Calendário de gravação ----------
+     À esquerda, as 35 posições da semana: entram sozinhos os roteiros marcados como Pronto para publicar ou Teleprompter
+     (primeiro os do teleprompter). À direita, a semana com o que está agendado no Metricool, lido do metricool.json. */
+  var META_SEMANA = 35, POR_DIA = 5;
+  var semanaGrav = null, agendaMet = null, erroMet = "", buscandoMet = false;
+  var NOME_REDE = { instagram: ["Instagram", "#c13584"], tiktok: ["TikTok", "#111827"], youtube: ["YouTube", "#c4302b"], teste: ["Reels de teste", "#7b4fb3"], gmb: ["Google", "#6b7280"], facebook: ["Facebook", "#1e4fa3"] };
+  function paraGravar() {
+    return roteirosVivos().filter(function (r) { var s = situacaoDe(r); return s === "pronto" || s === "teleprompter"; })
+      .sort(function (a, b) {
+        var ta = situacaoDe(a) === "teleprompter" ? 0 : 1, tb = situacaoDe(b) === "teleprompter" ? 0 : 1;
+        return ta - tb || (a.atualizado || "").localeCompare(b.atualizado || "");
+      });
+  }
+  function inicioDaSemana(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function buscarAgendaMet(forcar) {
+    if (buscandoMet || (agendaMet && !forcar)) return;
+    buscandoMet = true; erroMet = "";
+    fetch("metricool.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (resp) { if (!resp.ok) throw new Error(String(resp.status)); return resp.json(); })
+      .then(function (d) { agendaMet = d && d.posts ? d : { posts: [] }; })
+      .catch(function () { erroMet = "Não consegui ler os agendamentos do Metricool."; })
+      .then(function () { buscandoMet = false; if (abaAtual === "calendario") renderCalendarioGravacao(); });
+  }
+  function htmlPostMet(p) {
+    var redes = p.redes || [];
+    var todosPub = redes.length && redes.every(function (x) { return x.situacao === "publicado"; });
+    var temErro = redes.some(function (x) { return x.situacao === "erro"; });
+    return '<div class="grv-post' + (p.google ? " google" : "") + (todosPub ? " publicado" : "") + (temErro ? " erro" : "") + '">' +
+      '<span class="hora">' + esc(p.hora || "") + (todosPub ? " · publicado" : temErro ? " · erro" : "") + "</span>" +
+      '<span class="tit">' + esc(p.google ? "Foto no Google" : (p.titulo || "Sem título")) + "</span>" +
+      (p.google ? "" : '<span class="grv-redes">' + redes.map(function (x) {
+        var n = NOME_REDE[x.rede] || [x.rede, "#4b5563"];
+        return '<span class="grv-rede' + (x.situacao === "erro" ? " erro" : "") + '" style="--cor: ' + n[1] + '" title="' + esc(n[0] + ": " + x.situacao) + '">' + esc(n[0]) + "</span>";
+      }).join("") + "</span>") + "</div>";
+  }
+  function renderCalendarioGravacao() {
+    buscarAgendaMet(false);
+    var hoje = new Date();
+    if (!semanaGrav) semanaGrav = inicioDaSemana(hoje);
+    var fila = paraGravar(), ocupadas = Math.min(fila.length, META_SEMANA);
+    var h = '<div class="ideias-wrap grv-wrap"><div class="grv">';
+    h += '<aside class="grv-fila"><h3>Para gravar</h3>' +
+      '<div class="grv-conta">' + ocupadas + " <small>de " + META_SEMANA + " posições ocupadas</small></div>" +
+      '<div class="grv-barra"><span style="width: ' + Math.round(ocupadas / META_SEMANA * 100) + '%"></span></div>';
+    for (var i = 0; i < META_SEMANA; i++) {
+      var r = fila[i];
+      if (!r) { h += '<div class="grv-pos"><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span><span></span></div>'; continue; }
+      var tp = situacaoDe(r) === "teleprompter";
+      h += '<div class="grv-pos cheia" data-abrir="' + r.id + '" title="Abrir o roteiro"><span class="grv-num">' + (i + 1) + "</span>" +
+        '<span class="grv-tit"><b>' + esc((r.titulo || "").trim() || "Sem título") + "</b><span>" + esc(TIPOS[r.tipo].nome) +
+        (tp ? ' · <span class="tp">Teleprompter</span>' : " · Pronto") + "</span></span>" +
+        '<button type="button" class="grv-gravado" data-gravado="' + r.id + '" title="Marca como gravado e libera a posição">Gravado</button></div>';
+    }
+    if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
+    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar ou Teleprompter. Depois de gravar, toque em Gravado.</p></aside>';
+
+    var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
+    var nomeSemana = semanaGrav.getDate() + (semanaGrav.getMonth() !== fim.getMonth() ? " de " + MESES[semanaGrav.getMonth()] : "") +
+      " a " + fim.getDate() + " de " + MESES[fim.getMonth()];
+    var porDia = {};
+    ((agendaMet && agendaMet.posts) || []).forEach(function (p) { (porDia[p.dia] = porDia[p.dia] || []).push(p); });
+    var comemorativas = {};
+    [semanaGrav.getFullYear(), fim.getFullYear()].filter(function (a, k, arr) { return arr.indexOf(a) === k; }).forEach(function (ano) {
+      datasDoAno(ano).forEach(function (x) { var ch = chaveDoDia(x.data); (comemorativas[ch] = comemorativas[ch] || []).push(x); });
+    });
+    var videosSemana = 0;
+    var dias = "";
+    for (var d = 0; d < 7; d++) {
+      var dia = new Date(semanaGrav); dia.setDate(dia.getDate() + d);
+      var ch = chaveDoDia(dia), posts = porDia[ch] || [];
+      var videos = posts.filter(function (p) { return !p.google; }).length;
+      videosSemana += videos;
+      dias += '<div class="grv-dia' + (ch === chaveDoDia(hoje) ? " hoje" : "") + '"><div class="grv-dia-topo"><b>' + ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][dia.getDay()] + " " + dia.getDate() + "/" + (dia.getMonth() + 1) + "</b>" +
+        '<span class="' + (videos >= POR_DIA ? "completo" : "") + '">' + videos + " de " + POR_DIA + "</span></div>" +
+        (comemorativas[ch] || []).map(function (x) { return '<span class="cal-comemora" title="' + esc(x.nome) + '">' + esc(x.nome) + "</span>"; }).join("") +
+        (posts.length ? posts.map(htmlPostMet).join("") : '<span class="grv-vazio">Nada agendado</span>') + "</div>";
+    }
+    h += '<section class="grv-semana"><div class="grv-topo"><strong>' + nomeSemana + "</strong>" +
+      '<span class="grv-meta">' + videosSemana + " de " + (POR_DIA * 7) + " vídeos agendados</span>" +
+      '<button type="button" class="btn btn-mini" data-semana="-1" aria-label="Semana anterior">‹</button>' +
+      '<button type="button" class="btn btn-mini" data-semana="0">Hoje</button>' +
+      '<button type="button" class="btn btn-mini" data-semana="1" aria-label="Semana seguinte">›</button>' +
+      '<button type="button" class="btn btn-mini" id="grv-atualizar">' + (buscandoMet ? "Lendo..." : "Recarregar") + "</button></div>" +
+      '<div class="grv-dias">' + dias + "</div>" +
+      '<p class="grv-aviso">' + (erroMet ? esc(erroMet) + " " : "") +
+      (agendaMet && agendaMet.atualizado ? "Agendamentos do Metricool lidos em " + new Date(agendaMet.atualizado).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) + ". Contam como vídeo os posts do Instagram, do TikTok e do YouTube; as fotos do Google aparecem sem contar." : "") +
+      "</p></section></div></div>";
+    $("editor").innerHTML = h;
+    atualizarContagens();
+  }
+
   function renderAbas() {
-    var h = '<div class="nav-dupla">' +
+    var h = '<button class="nav-ideias nav-calendario" role="tab" id="aba-calendario" data-tipo="calendario" aria-selected="' + (abaAtual === "calendario") + '">' +
+      '<span class="nav-ideias-nome"><b>Calendário<i>.</i></b><span class="sub">Gravação da semana: ' + META_SEMANA + ' roteiros, ' + POR_DIA + ' vídeos por dia</span></span>' +
+      '<span class="nav-ideias-conta"><strong id="n-calendario"></strong><span id="n-calendario-rotulo"></span></span></button>';
+    h += '<div class="nav-dupla">' +
       '<button class="nav-ideias" role="tab" id="aba-ideias" data-tipo="ideias" aria-selected="' + (abaAtual === "ideias") + '">' +
       '<span class="nav-ideias-nome"><b>Ideias<i>.</i></b><span class="sub">Até ' + LIMITE_IDEIA + ' palavras por ideia</span></span>' +
       '<span class="nav-ideias-conta"><strong id="n-ideias"></strong><span id="n-ideias-rotulo"></span></span></button>' +
@@ -3797,6 +3934,12 @@
       nt.textContent = carregou ? quantosR : "";
       ntr.textContent = carregou ? plural(quantosR, "roteiro guardado", "roteiros guardados") : "";
     }
+    var nc = $("n-calendario"), ncr = $("n-calendario-rotulo");
+    if (nc) {
+      var qg = paraGravar().length;
+      nc.textContent = carregou ? Math.min(qg, META_SEMANA) + " de " + META_SEMANA : "";
+      ncr.textContent = carregou ? (qg > META_SEMANA ? (qg - META_SEMANA) + " além das " + META_SEMANA : "posições ocupadas") : "";
+    }
     var ni = $("n-ideias"), nr = $("n-ideias-rotulo");
     if (!ni) return;
     if (!carregouIdeias) { ni.textContent = ""; nr.textContent = ""; return; }
@@ -3807,8 +3950,8 @@
   }
   function aplicarAba() {
     renderAbas();
-    var ehIdeias = abaAtual === "ideias", ehLista = abaAtual === "todos", ehConsulta = abaAtual === "familias";
-    document.querySelector(".corpo").classList.toggle("sem-gaveta", ehIdeias || ehLista || ehConsulta);
+    var ehIdeias = abaAtual === "ideias", ehLista = abaAtual === "todos", ehConsulta = abaAtual === "familias", ehCal = abaAtual === "calendario";
+    document.querySelector(".corpo").classList.toggle("sem-gaveta", ehIdeias || ehLista || ehConsulta || ehCal);
     var bt = $("ver-todos"); if (bt) bt.setAttribute("aria-pressed", String(ehLista));
     var bf2 = $("ver-familias"); if (bf2) bf2.setAttribute("aria-pressed", String(ehConsulta));
     var btImp = $("importar-roteiros");
@@ -3822,6 +3965,7 @@
     if (!arm) return;
     if (importandoRoteiros && abaAtual === "carrossel") { atual = null; renderImportarCarrosseis(); renderLista(); return; }
     if (ehIdeias) { atual = null; renderIdeias(); }
+    else if (ehCal) { atual = null; renderCalendarioGravacao(); }
     else if (ehLista) { atual = null; renderTodos(); }
     else if (carregou) abrirMaisRecente();
     else $("editor").innerHTML = '<p class="carregando">Abrindo o caderno.</p>';
@@ -3859,7 +4003,7 @@
   }
   function renderLista() {
     atualizarContagens();
-    if (abaAtual === "ideias" || abaAtual === "todos" || abaAtual === "familias") return;
+    if (abaAtual === "ideias" || abaAtual === "todos" || abaAtual === "familias" || abaAtual === "calendario") return;
     var lista = doTipo(abaAtual), total = lista.length;
     var fg = $("filtros-gaveta");
     if (fg) {
@@ -6131,6 +6275,23 @@
     agendarSalvar();
   });
   ed.addEventListener("click", function (e) {
+    var bgrv = e.target.closest("[data-gravado]");
+    if (bgrv) {
+      e.stopPropagation();
+      alterarRoteiro(bgrv.dataset.gravado, function (c) { definirEstagio(c, "publicar"); });
+      mostrarEstado("salvando", "Marcado como gravado");
+      renderCalendarioGravacao();
+      return;
+    }
+    var bsem = e.target.closest("[data-semana]");
+    if (bsem) {
+      var passo = +bsem.dataset.semana;
+      if (!passo) semanaGrav = inicioDaSemana(new Date());
+      else { semanaGrav = new Date(semanaGrav); semanaGrav.setDate(semanaGrav.getDate() + 7 * passo); }
+      renderCalendarioGravacao();
+      return;
+    }
+    if (e.target.id === "grv-atualizar") { buscarAgendaMet(true); renderCalendarioGravacao(); return; }
     var bfmt = e.target.closest("[data-formatar]");
     if (bfmt) {
       var ativo = document.activeElement;
@@ -6261,9 +6422,6 @@
       var ids = Object.keys(marcados).filter(function (k) { return marcados[k] && acervo[k]; });
       if (!ids.length) return;
       mudarSituacao(ids, bms.dataset.mudarSituacao);
-      if (bms.dataset.mudarSituacao === "publicar") {
-        lugarTodos = ""; vistaTodos = "calendario"; gravarLocal(CHAVE_VISTA, vistaTodos); renderTodos();
-      }
       return;
     }
     var bvista = e.target.closest("[data-vista]");
