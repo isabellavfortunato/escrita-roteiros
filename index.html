@@ -3867,7 +3867,9 @@
     }
     if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
     h += '<button type="button" class="btn btn-laranja grv-docx" id="grv-docx"' + (ocupadas ? "" : " disabled") +
-      ' title="Baixa num documento do Word os roteiros da lista, na ordem das posições">Exportar em docx</button>';
+      ' title="Baixa num documento do Word os roteiros da lista, na ordem das posições">Exportar em docx</button>' +
+      '<button type="button" class="btn grv-docx" id="grv-teleprompter"' + (ocupadas ? "" : " disabled") +
+      ' title="Monta os slides do teleprompter com os roteiros da lista, para salvar em PDF">Roteiro teleprompter</button>';
     h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado.</p></aside>';
 
     var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
@@ -4986,6 +4988,170 @@
     }
     var d = new Date();
     return "Roteiros " + roteiros.length + " de " + String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + ".docx";
+  }
+  /* ---------- Roteiro teleprompter ----------
+     Segue a skill roteiros-teleprompter: slide 16:9 (13,333 x 7,5 polegadas), fundo branco, letra preta,
+     Cambria 28 com entrelinha 1,2, margem de 0,45 polegada, negrito como no roteiro, cada roteiro num slide novo,
+     linha em branco antes de cada título de bloco, título nunca sozinho no fim do slide e nenhum pedaço de
+     parágrafo com uma linha só. Abre numa janela nova e chama a impressão para salvar em PDF. */
+  var TP = { tam: 28, ls: 1.2, margem: 0.45, larg: 13.333, alt: 7.5 };
+  function paragrafosTeleprompter(r) {
+    var c = TIPOS[r.tipo], ps = [];
+    var titulo = function (txt) { ps.push({ runs: [{ t: txt, b: true }], titulo: true }); };
+    var texto = function (txt, prefixo) {
+      String(txt || "").trim().split(/\n+/).forEach(function (l) {
+        if (!semMarcas(l).trim()) return;
+        var runs = lerMarcas((prefixo || "") + l.trim()).map(function (x) { return { t: x.t, b: !!x.b }; });
+        ps.push({ runs: runs, titulo: false });
+      });
+    };
+    titulo(r.titulo || "Sem título");
+    var meta = [c.nome];
+    if (r.formato) meta.push(r.formato);
+    if (r.modalidade) meta.push(r.modalidade);
+    if (r.objetivo) meta.push(r.objetivo);
+    ps.push({ runs: [{ t: meta.join(" · "), b: false }], titulo: false });
+    if (c.video) {
+      if ((r.textoTela || "").trim()) { titulo("Texto na tela"); texto(r.textoTela); }
+      r.blocos.forEach(function (b) {
+        if (!semMarcas(b.texto || "").trim()) return;
+        titulo((BLOCO[b.tipo] || BLOCO.livre).nome);
+        texto(b.texto);
+      });
+    } else {
+      var livre = function () { if (semMarcas(r.textoLivre || "").trim()) { titulo("Texto livre"); texto(r.textoLivre); } };
+      if (r.textoLivreEmCima) livre();
+      r.telas.forEach(function (tl, i) {
+        if (!semMarcas(tl.texto || "").trim()) return;
+        titulo(nomeTela(r.tipo, i, r.telas.length));
+        texto(tl.texto, c.perguntas ? "Resposta: " : "");
+      });
+      if (!r.textoLivreEmCima) livre();
+    }
+    return ps;
+  }
+  function paginarTeleprompter(roteiros, ctx) {
+    var px = TP.tam * 96 / 72;
+    var linhaPt = TP.tam * 1.18 * TP.ls;
+    var maxLinhas = Math.floor((TP.alt - 2 * TP.margem) * 72 / linhaPt);
+    var limite = (TP.larg - 2 * TP.margem) * 96 * 0.985;
+    var medir = function (txt, b) { ctx.font = (b ? "bold " : "") + px + "px Cambria, Caladea, serif"; return ctx.measureText(txt).width; };
+    var quebrar = function (runs) {
+      var toks = [];
+      runs.forEach(function (x) {
+        x.t.split(" ").forEach(function (w, i) { if (i > 0) toks.push({ t: " ", b: x.b }); if (w) toks.push({ t: w, b: x.b }); });
+      });
+      toks = toks.filter(function (tk, i, a) { return !(tk.t === " " && (i === 0 || a[i - 1].t === " ")); });
+      while (toks.length && toks[toks.length - 1].t === " ") toks.pop();
+      var linhas = [], linha = [], w = 0;
+      toks.forEach(function (tk) {
+        var tw = medir(tk.t, tk.b);
+        if (tk.t === " ") { linha.push(tk); w += tw; return; }
+        if (linha.length && w + tw > limite) {
+          while (linha.length && linha[linha.length - 1].t === " ") linha.pop();
+          linhas.push(linha); linha = []; w = 0;
+        }
+        linha.push(tk); w += tw;
+      });
+      if (linha.length) linhas.push(linha);
+      return linhas.length ? linhas : [[{ t: "", b: false }]];
+    };
+    var slides = [];
+    roteiros.forEach(function (r) {
+      var seq = [];
+      paragrafosTeleprompter(r).forEach(function (p, i) {
+        if (p.titulo && i > 0 && seq.length) seq.push({ branco: true });
+        seq.push({ linhas: quebrar(p.runs), titulo: p.titulo });
+      });
+      var itens = [], usadas = 0, pend = seq.slice();
+      var fechar = function () {
+        while (itens.length && itens[itens.length - 1].branco) itens.pop();
+        if (itens.length) slides.push(itens);
+        itens = []; usadas = 0;
+      };
+      while (pend.length) {
+        var it = pend.shift();
+        if (it.branco) {
+          if (!usadas) continue;
+          if (usadas + 1 >= maxLinhas) { fechar(); continue; }
+          itens.push(it); usadas++; continue;
+        }
+        var n = it.linhas.length;
+        if (it.titulo) {
+          var extra = 0;
+          for (var k = 0; k < pend.length; k++) {
+            if (pend[k].branco) { extra++; continue; }
+            if (pend[k].titulo) { extra += pend[k].linhas.length; continue; }
+            extra += Math.min(2, pend[k].linhas.length); break;
+          }
+          if (usadas + n + extra > maxLinhas && usadas > 0) fechar();
+          itens.push(it); usadas += n; continue;
+        }
+        var cabe = maxLinhas - usadas;
+        if (n <= cabe) { itens.push(it); usadas += n; continue; }
+        var leva = n - cabe >= 2 ? cabe : n - 2, resto;
+        if (leva >= 2) { itens.push({ linhas: it.linhas.slice(0, leva) }); resto = it.linhas.slice(leva); }
+        else resto = it.linhas;
+        var levar = null;
+        if (resto === it.linhas && itens.length && itens[itens.length - 1].titulo) levar = itens.pop();
+        fechar();
+        pend.unshift({ linhas: resto });
+        if (levar) { itens.push(levar); usadas = levar.linhas.length; }
+      }
+      fechar();
+    });
+    return { slides: slides, linhaPt: linhaPt };
+  }
+  function abrirTeleprompter(roteiros) {
+    if (!roteiros.length) return;
+    var janela = window.open("", "_blank");
+    if (!janela) { mostrarEstado("erro", "O navegador bloqueou a janela nova. Permita janelas deste site e tente de novo"); return; }
+    var nome = nomeDeArquivo(roteiros).replace(/\.docx$/, "").replace(/^Roteiros? /, function (m) { return m.trim() + " teleprompter "; });
+    var doc = janela.document;
+    doc.open();
+    doc.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(nome) + "</title>" +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&display=block">' +
+      "<style>@page { size: " + TP.larg + "in " + TP.alt + "in; margin: 0; }" +
+      "html, body { margin: 0; background: #d9dce1; }" +
+      ".barra { position: sticky; top: 0; display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #2F3A49; color: #ffffff; font: 14px system-ui, sans-serif; z-index: 1; }" +
+      ".barra button { font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 8px; background: #c14b21; color: #ffffff; cursor: pointer; }" +
+      ".slides { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }" +
+      ".slide { width: " + TP.larg + "in; height: " + TP.alt + "in; padding: " + TP.margem + "in; box-sizing: border-box; background: #ffffff; color: #000000; overflow: hidden;" +
+      " font-family: Cambria, Caladea, serif; font-size: " + TP.tam + "pt; flex: none; }" +
+      ".ln { white-space: pre; height: var(--lh); line-height: var(--lh); }" +
+      "@media screen and (max-width: 1300px) { .slide { zoom: 0.5; } }" +
+      "@media print { html, body { background: #ffffff; } .barra { display: none; } .slides { display: block; padding: 0; } .slide { zoom: 1; page-break-after: always; break-after: page; } .slide:last-child { page-break-after: auto; break-after: auto; } }" +
+      '</style></head><body><div class="barra"><span id="aviso">Montando os slides...</span><button type="button" id="pdf">Salvar em PDF</button></div><div class="slides" id="slides"></div></body></html>');
+    doc.close();
+    var montar = function () {
+      var ctx = doc.createElement("canvas").getContext("2d");
+      var res = paginarTeleprompter(roteiros, ctx);
+      var lh = res.linhaPt + "pt";
+      doc.getElementById("slides").innerHTML = res.slides.map(function (itens) {
+        return '<section class="slide" style="--lh: ' + lh + '">' + itens.map(function (it) {
+          if (it.branco) return '<div class="ln"> </div>';
+          return it.linhas.map(function (l) {
+            var h = "", atual = null, buf = "";
+            l.forEach(function (tk) {
+              if (atual !== null && tk.b !== atual) { h += atual ? "<b>" + esc(buf) + "</b>" : esc(buf); buf = ""; }
+              atual = tk.b; buf += tk.t;
+            });
+            if (buf) h += atual ? "<b>" + esc(buf) + "</b>" : esc(buf);
+            return '<div class="ln">' + (h || " ") + "</div>";
+          }).join("");
+        }).join("") + "</section>";
+      }).join("");
+      doc.getElementById("aviso").textContent = roteiros.length + " " + plural(roteiros.length, "roteiro", "roteiros") + " em " + res.slides.length + " slides. Na janela de impressão, escolha Salvar como PDF.";
+      doc.getElementById("pdf").onclick = function () { janela.print(); };
+      setTimeout(function () { janela.focus(); janela.print(); }, 300);
+    };
+    var pronto = false;
+    var seguir = function () { if (pronto) return; pronto = true; montar(); };
+    try {
+      var carregar = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load(TP.tam + "pt Caladea"), doc.fonts.load("bold " + TP.tam + "pt Caladea")]) : Promise.resolve();
+      carregar.then(function () { return doc.fonts.ready; }).then(seguir, seguir);
+    } catch (e) { seguir(); }
+    setTimeout(seguir, 4000);
   }
   function baixarDocx(roteiros) {
     if (!roteiros.length) return;
@@ -6295,6 +6461,7 @@
       renderCalendarioGravacao();
       return;
     }
+    if (e.target.id === "grv-teleprompter") { abrirTeleprompter(paraGravar().slice(0, META_SEMANA)); return; }
     if (e.target.id === "grv-docx") { baixarDocx(paraGravar().slice(0, META_SEMANA)); return; }
     if (e.target.id === "grv-atualizar") { buscarAgendaMet(true); renderCalendarioGravacao(); return; }
     var bfmt = e.target.closest("[data-formatar]");
