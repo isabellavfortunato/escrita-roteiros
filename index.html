@@ -131,7 +131,7 @@
   .grv-conta small { font-family: inherit; font-size: 20px; color: var(--navy-suave); }
   .grv-barra { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; margin-bottom: 4px; }
   .grv-barra span { display: block; height: 100%; background: #c14b21; }
-  .grv-pos { display: grid; grid-template-columns: 18px minmax(0, 1fr) 10px; align-items: center; gap: 4px; min-height: 34px; padding: 4px 6px 4px 3px; border: 1px dashed var(--linha-forte); border-radius: 8px; font-size: 13px; }
+  .grv-pos { display: grid; grid-template-columns: 16px 18px minmax(0, 1fr) 10px; align-items: center; gap: 4px; min-height: 34px; padding: 4px 6px 4px 3px; border: 1px dashed var(--linha-forte); border-radius: 8px; font-size: 13px; }
   .grv-pos.cheia { border-style: solid; border-color: var(--linha); background: var(--fundo); cursor: pointer; }
   .grv-pos.cheia:hover { border-color: #c14b21; }
   .grv-num { font-variant-numeric: tabular-nums; color: var(--navy-fraco); text-align: left; font-size: 12px; }
@@ -144,6 +144,11 @@
   .grv-gravado { font-size: 11px; padding: 3px 7px; border: 1px solid #c14b21; color: #a63f1b; background: transparent; border-radius: 6px; }
   .grv-gravado:hover { background: #c14b21; color: #ffffff; }
   .grv-docx { margin-top: 6px; width: 100%; }
+  .grv-marca { margin: 0; width: 14px; height: 14px; accent-color: #c14b21; cursor: pointer; }
+  .grv-pos.marcada { border-color: #c14b21; background: #fbeee8; }
+  .grv-acoes { display: flex; gap: 6px; margin-top: 6px; }
+  .grv-acoes .btn { flex: 1; }
+  .grv-publicar:not([disabled]) { background: var(--navy); color: #ffffff; border-color: var(--navy); }
   .grv-extra { margin: 6px 0 0; font-size: 12px; color: var(--navy-suave); }
   .grv-semana { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .grv-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -3817,6 +3822,11 @@
      À esquerda, as 35 posições da semana: entram sozinhos os roteiros marcados como Pronto para publicar ou Teleprompter
      (primeiro os do teleprompter). À direita, a semana com o que está agendado no Metricool, lido do metricool.json. */
   var META_SEMANA = 35, POR_DIA = 5;
+  var grvMarcados = {};
+  function idsMarcadosGrv() {
+    var vivos = paraGravar().slice(0, META_SEMANA).map(function (r) { return r.id; });
+    return vivos.filter(function (id) { return grvMarcados[id]; });
+  }
   var semanaGrav = null, agendaMet = null, erroMet = "", buscandoMet = false;
   var NOME_REDE = { instagram: ["Instagram", "#c13584"], tiktok: ["TikTok", "#111827"], youtube: ["YouTube", "#c4302b"], teste: ["Reels de teste", "#7b4fb3"], gmb: ["Google", "#6b7280"], facebook: ["Facebook", "#1e4fa3"] };
   function paraGravar() {
@@ -3859,18 +3869,23 @@
       '<div class="grv-barra"><span style="width: ' + Math.round(ocupadas / META_SEMANA * 100) + '%"></span></div>';
     for (var i = 0; i < META_SEMANA; i++) {
       var r = fila[i];
-      if (!r) { h += '<div class="grv-pos"><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span></div>'; continue; }
+      if (!r) { h += '<div class="grv-pos"><span></span><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span></div>'; continue; }
       var tp = situacaoDe(r) === "teleprompter";
-      h += '<div class="grv-pos cheia" data-abrir="' + r.id + '" title="' + esc((r.titulo || "").trim() || "Sem título") + '"><span class="grv-num">' + (i + 1) + "</span>" +
+      h += '<div class="grv-pos cheia' + (grvMarcados[r.id] ? " marcada" : "") + '" data-abrir="' + r.id + '" title="' + esc((r.titulo || "").trim() || "Sem título") + '">' +
+        '<input type="checkbox" class="grv-marca" data-grv-marcar="' + r.id + '"' + (grvMarcados[r.id] ? " checked" : "") + ' aria-label="Escolher este roteiro">' +
+        '<span class="grv-num">' + (i + 1) + "</span>" +
         '<span class="grv-tit"><b>' + esc((r.titulo || "").trim() || "Sem título") + "</b></span>" +
         '<span class="grv-bola' + (tp ? " tp" : "") + '" title="' + (tp ? "Teleprompter" : "Pronto para publicar") + '"></span></div>';
     }
+    var nMarc = idsMarcadosGrv().length;
+    if (ocupadas) h += '<div class="grv-acoes"><button type="button" class="btn btn-mini" id="grv-todos">' + (nMarc && nMarc === ocupadas ? "Limpar a seleção" : "Escolher todos") + "</button>" +
+      '<button type="button" class="btn btn-mini grv-publicar" id="grv-publicado"' + (nMarc ? "" : " disabled") + '>Marcar como publicado' + (nMarc ? " (" + nMarc + ")" : "") + "</button></div>";
     if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
     h += '<button type="button" class="btn btn-laranja grv-docx" id="grv-docx"' + (ocupadas ? "" : " disabled") +
       ' title="Baixa num documento do Word os roteiros da lista, na ordem das posições">Exportar em docx</button>' +
       '<button type="button" class="btn grv-docx" id="grv-teleprompter"' + (ocupadas ? "" : " disabled") +
       ' title="Monta os slides do teleprompter com os roteiros da lista, para salvar em PDF">Roteiro teleprompter</button>';
-    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado.</p></aside>';
+    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado. Para mandar para Publicados, marque a caixinha dos roteiros e toque em Marcar como publicado.</p></aside>';
 
     var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
     var nomeSemana = semanaGrav.getDate() + (semanaGrav.getMonth() !== fim.getMonth() ? " de " + MESES[semanaGrav.getMonth()] : "") +
@@ -6445,6 +6460,30 @@
     agendarSalvar();
   });
   ed.addEventListener("click", function (e) {
+    var cgrv = e.target.closest("[data-grv-marcar]");
+    if (cgrv) {
+      e.stopPropagation();
+      if (cgrv.checked) grvMarcados[cgrv.dataset.grvMarcar] = true; else delete grvMarcados[cgrv.dataset.grvMarcar];
+      renderCalendarioGravacao();
+      return;
+    }
+    if (e.target.id === "grv-todos") {
+      var todosIds = paraGravar().slice(0, META_SEMANA).map(function (r) { return r.id; });
+      var jaTodos = idsMarcadosGrv().length === todosIds.length;
+      grvMarcados = {};
+      if (!jaTodos) todosIds.forEach(function (id) { grvMarcados[id] = true; });
+      renderCalendarioGravacao();
+      return;
+    }
+    if (e.target.id === "grv-publicado") {
+      var pub = idsMarcadosGrv();
+      if (!pub.length) return;
+      pub.forEach(function (id) { alterarRoteiro(id, function (c) { definirEstagio(c, "publicado"); }); });
+      grvMarcados = {};
+      mostrarEstado("salvando", pub.length + " " + plural(pub.length, "roteiro foi para Publicados", "roteiros foram para Publicados"));
+      renderCalendarioGravacao();
+      return;
+    }
     var bgrv = e.target.closest("[data-gravado]");
     if (bgrv) {
       e.stopPropagation();
