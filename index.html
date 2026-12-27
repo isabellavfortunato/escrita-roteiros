@@ -146,8 +146,12 @@
   .grv-docx { margin-top: 6px; width: 100%; }
   .grv-marca { margin: 0; width: 14px; height: 14px; accent-color: #c14b21; cursor: pointer; }
   .grv-pos.marcada { border-color: #c14b21; background: #fbeee8; }
+  .grv-livres { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 8px; border: 1px dashed var(--linha-forte); border-radius: 8px; background: transparent; color: var(--navy-suave); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+  .grv-livres:hover { border-color: #c14b21; color: #a63f1b; }
+  .grv-livres .seta { width: 12px; color: #c14b21; }
   .grv-acoes { display: flex; gap: 6px; margin-top: 6px; }
-  .grv-acoes .btn { flex: 1; }
+  .grv-acoes .btn { flex: 1 1 0; white-space: nowrap; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 12px; }
+  .grv-acoes .grv-publicar { flex-grow: 1.6; }
   .grv-publicar:not([disabled]) { background: var(--navy); color: #ffffff; border-color: var(--navy); }
   .grv-extra { margin: 6px 0 0; font-size: 12px; color: var(--navy-suave); }
   .grv-semana { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -3823,6 +3827,7 @@
      (primeiro os do teleprompter). À direita, a semana com o que está agendado no Metricool, lido do metricool.json. */
   var META_SEMANA = 35, POR_DIA = 5;
   var grvMarcados = {};
+  var grvLivresAbertos = false;
   function idsMarcadosGrv() {
     var vivos = paraGravar().slice(0, META_SEMANA).map(function (r) { return r.id; });
     return vivos.filter(function (id) { return grvMarcados[id]; });
@@ -3869,7 +3874,12 @@
       '<div class="grv-barra"><span style="width: ' + Math.round(ocupadas / META_SEMANA * 100) + '%"></span></div>';
     for (var i = 0; i < META_SEMANA; i++) {
       var r = fila[i];
-      if (!r) { h += '<div class="grv-pos"><span></span><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span></div>'; continue; }
+      if (!r) {
+        if (i === fila.length) h += '<button type="button" class="grv-livres" id="grv-livres" aria-expanded="' + grvLivresAbertos + '">' +
+          '<span class="seta">' + (grvLivresAbertos ? "▾" : "▸") + "</span>" + (META_SEMANA - i) + " " + plural(META_SEMANA - i, "posição livre", "posições livres") + "</button>";
+        if (grvLivresAbertos) h += '<div class="grv-pos"><span></span><span class="grv-num">' + (i + 1) + '</span><span class="grv-vazio">Livre</span></div>';
+        continue;
+      }
       var tp = situacaoDe(r) === "teleprompter";
       h += '<div class="grv-pos cheia' + (grvMarcados[r.id] ? " marcada" : "") + '" data-abrir="' + r.id + '" title="' + esc((r.titulo || "").trim() || "Sem título") + '">' +
         '<input type="checkbox" class="grv-marca" data-grv-marcar="' + r.id + '"' + (grvMarcados[r.id] ? " checked" : "") + ' aria-label="Escolher este roteiro">' +
@@ -3879,13 +3889,13 @@
     }
     var nMarc = idsMarcadosGrv().length;
     if (ocupadas) h += '<div class="grv-acoes"><button type="button" class="btn btn-mini" id="grv-todos">' + (nMarc && nMarc === ocupadas ? "Limpar a seleção" : "Escolher todos") + "</button>" +
-      '<button type="button" class="btn btn-mini grv-publicar" id="grv-publicado"' + (nMarc ? "" : " disabled") + '>Marcar como publicado' + (nMarc ? " (" + nMarc + ")" : "") + "</button></div>";
+      '<button type="button" class="btn btn-mini grv-publicar" id="grv-publicado"' + (nMarc ? "" : " disabled") + '>Marcar publicado' + (nMarc ? " (" + nMarc + ")" : "") + "</button></div>";
     if (fila.length > META_SEMANA) h += '<p class="grv-extra">Mais ' + (fila.length - META_SEMANA) + " " + plural(fila.length - META_SEMANA, "roteiro pronto espera", "roteiros prontos esperam") + " uma posição.</p>";
     h += '<button type="button" class="btn btn-laranja grv-docx" id="grv-docx"' + (ocupadas ? "" : " disabled") +
       ' title="Baixa num documento do Word os roteiros da lista, na ordem das posições">Exportar em docx</button>' +
       '<button type="button" class="btn grv-docx" id="grv-teleprompter"' + (ocupadas ? "" : " disabled") +
       ' title="Monta os slides do teleprompter com os roteiros da lista, para salvar em PDF">Roteiro teleprompter</button>';
-    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado. Para mandar para Publicados, marque a caixinha dos roteiros e toque em Marcar como publicado.</p></aside>';
+    h += '<p class="grv-aviso">Entram aqui os roteiros marcados como Pronto para publicar (bolinha verde) ou Teleprompter (bolinha roxa). Depois de gravar, abra o roteiro e escolha o estágio Gravado. Para mandar para Publicados, marque a caixinha dos roteiros e toque em Marcar publicado.</p></aside>';
 
     var fim = new Date(semanaGrav); fim.setDate(fim.getDate() + 6);
     var nomeSemana = semanaGrav.getDate() + (semanaGrav.getMonth() !== fim.getMonth() ? " de " + MESES[semanaGrav.getMonth()] : "") +
@@ -6467,6 +6477,7 @@
       renderCalendarioGravacao();
       return;
     }
+    if (e.target.closest("#grv-livres")) { grvLivresAbertos = !grvLivresAbertos; renderCalendarioGravacao(); return; }
     if (e.target.id === "grv-todos") {
       var todosIds = paraGravar().slice(0, META_SEMANA).map(function (r) { return r.id; });
       var jaTodos = idsMarcadosGrv().length === todosIds.length;
